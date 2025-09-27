@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Terminal</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #000;
+      color: #0f0;
+      font-family: monospace;
+      font-size: 16px;
+      padding: 10px;
+    }
+    #terminal {
+      white-space: pre-wrap;
+    }
+    .line {
+      display: flex;
+      align-items: center;
+    }
+    .prompt {
+      margin-right: 5px;
+    }
+
+      #cmd {
+      outline: none;
+      border: none;
+      background: transparent;
+      color: #0f0;
+      font: inherit;
+      min-width: 2px;
+      caret-color: transparent; 
+}
+    #cursor {
+      width: 8px;
+      height: 1em;
+      background: #0f0;
+      margin-left: 2px;
+      animation: blink 1s steps(2, start) infinite;
+    }
+    @keyframes blink {
+      to { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="terminal">
+    <div>Bem-vindo! Digite <span style="color:#0f0">"Curriculo"</span> e pressione Enter.</div>
+    <div class="line">
+      <span class="prompt">usuario@terminal:~$</span>
+      <span id="cmd" contenteditable="true"></span>
+      <span id="cursor"></span>
+    </div>
+  </div>
+
+  <script>
+    const terminal = document.getElementById("terminal");
+    const cmd = document.getElementById("cmd");
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        e.preventDefault(); 
+        const command = cmd.innerText.trim();
+
+        const line = document.createElement("div");
+        line.textContent = "usuario@linux:~$ " + command;
+        terminal.insertBefore(line, terminal.lastElementChild);
+
+        if (command === "Curriculo") {
+  const resp = document.createElement("div");
+  resp.textContent = 
+`Meu nome é Lucas Rocha Nascimento, tenho 23 anos e estou me formando em Análise e Desenvolvimento de Sistemas. Atualmente, trabalho como Field Service.
+
+Durante o curso de Análise e Desenvolvimento de Sistemas, desenvolvi habilidades como:
+
+Arquitetura de Computadores;
+Internet das Coisas (IoT);
+Big Data;
+Inteligência Artificial (IA);
+Banco de Dados;
+Desenvolvimento Mobile;
+Lógica Computacional;
+Métodos Ágeis;
+Garantia de Qualidade (QA);
+Computação em Nuvem;
+Ferramentas de Desenvolvimento;
+Redes de Computadores;
+Segurança Cibernética;
+Experiência do Usuário (UX/UI);
+Programação Orientada a Objetos;
+Desenvolvimento Frontend e Backend;
+Design Web;`;
+  terminal.insertBefore(resp, terminal.lastElementChild);
+        } else if (command !== "") {
+          const resp = document.createElement("div");
+          resp.textContent = command + ": comando não encontrado";
+          terminal.insertBefore(resp, terminal.lastElementChild);
+        }
+
+        cmd.innerText = ""; 
+        terminal.scrollTop = terminal.scrollHeight;
+      }
+    });
+
+    document.addEventListener("click", () => cmd.focus());
+    cmd.focus();
+  </script>
+</body>
+</html>
