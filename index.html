@@ -65,7 +65,7 @@
         const command = cmd.innerText.trim();
 
         const line = document.createElement("div");
-        line.textContent = "usuario@linux:~$ " + command;
+        line.textContent = "usuario@terminal:~$ " + command;
         terminal.insertBefore(line, terminal.lastElementChild);
 
         if (command === "Curriculo") {
@@ -75,23 +75,23 @@
 
 Durante o curso de Análise e Desenvolvimento de Sistemas, desenvolvi habilidades como:
 
-Arquitetura de Computadores;
-Internet das Coisas (IoT);
-Big Data;
-Inteligência Artificial (IA);
-Banco de Dados;
-Desenvolvimento Mobile;
-Lógica Computacional;
-Métodos Ágeis;
-Garantia de Qualidade (QA);
-Computação em Nuvem;
-Ferramentas de Desenvolvimento;
-Redes de Computadores;
-Segurança Cibernética;
-Experiência do Usuário (UX/UI);
-Programação Orientada a Objetos;
-Desenvolvimento Frontend e Backend;
-Design Web;`;
+• Arquitetura de Computadores;
+• Internet das Coisas (IoT);
+• Big Data;
+• Inteligência Artificial (IA);
+• Banco de Dados;
+• Desenvolvimento Mobile;
+• Lógica Computacional;
+• Métodos Ágeis;
+• Garantia de Qualidade (QA);
+• Computação em Nuvem;
+• Ferramentas de Desenvolvimento;
+• Redes de Computadores;
+• Segurança Cibernética;
+• Experiência do Usuário (UX/UI);
+• Programação Orientada a Objetos;
+• Desenvolvimento Frontend e Backend;
+• Design Web.`;
   terminal.insertBefore(resp, terminal.lastElementChild);
         } else if (command !== "") {
           const resp = document.createElement("div");
